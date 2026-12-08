@@ -39,8 +39,8 @@ jobs:
       - name: Install CPU-only torch (train extra)
         # The lock file resolves the CUDA build of torch on Linux (several GB of
         # nvidia packages). The tests only need CPU, so swap in the CPU wheel at
-        # the same version the lock file pins (2.5.1).
-        run: uv pip install "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu --reinstall-package torch
+        # the version the lock file pins (2.14.1 on Python 3.10, 2.15.0 on 3.11+).
+        run: uv pip install "torch>=2.14.1,<2.16" --index-url https://download.pytorch.org/whl/cpu --reinstall-package torch
 
       - name: Type check (mypy)
         # Python 3.10 resolves numpy 2.2.x in uv.lock, whose stubs make the repo's
