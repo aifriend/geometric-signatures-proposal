@@ -58,6 +58,9 @@ class ConstrainedRNN(nn.Module):
             (Dale's law neuron assignments, sparsity masks).
     """
 
+    excitatory_mask: torch.Tensor | None
+    sparse_mask: torch.Tensor | None
+
     def __init__(
         self,
         config: ModelConfig,
