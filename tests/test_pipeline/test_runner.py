@@ -6,17 +6,12 @@ import json
 from pathlib import Path
 
 import numpy as np
-import pytest
 
-from geometric_signatures.analysis.base import AnalysisResult
-from geometric_signatures.analysis.results import save_results
 from geometric_signatures.pipeline.runner import (
     PipelineOptions,
     PipelineResult,
     _save_comparison_summary,
-    run_pipeline,
 )
-from geometric_signatures.population import NeuralPopulationData
 from geometric_signatures.statistics.permutation import PermutationTestResult
 
 

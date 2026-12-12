@@ -11,9 +11,10 @@ Brain Observatory calcium imaging).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, fields
+from collections.abc import Sequence
+from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Sequence
+from typing import Any
 
 import numpy as np
 

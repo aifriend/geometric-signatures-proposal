@@ -11,7 +11,6 @@ from pathlib import Path
 
 import matplotlib
 import numpy as np
-import pytest
 
 matplotlib.use("Agg")  # Non-interactive backend for CI
 
@@ -27,7 +26,6 @@ from geometric_signatures.figures.plotting import (
 from geometric_signatures.statistics.aggregation import AggregatedResult
 from geometric_signatures.statistics.bootstrap import BootstrapCI
 from geometric_signatures.statistics.permutation import PermutationTestResult
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

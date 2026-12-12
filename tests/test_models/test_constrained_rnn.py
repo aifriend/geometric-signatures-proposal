@@ -6,7 +6,6 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-import numpy as np
 
 from geometric_signatures.config import ModelConfig
 from geometric_signatures.models.constrained_rnn import ConstrainedRNN

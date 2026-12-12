@@ -148,12 +148,12 @@ class TestRunRecord:
 class TestExperimentCatalog:
     def test_creates_database_file(self, tmp_path: Path) -> None:
         db_path = tmp_path / "catalog.db"
-        with ExperimentCatalog(db_path) as catalog:
+        with ExperimentCatalog(db_path) as _catalog:
             assert db_path.exists()
 
     def test_creates_parent_directories(self, tmp_path: Path) -> None:
         db_path = tmp_path / "deep" / "nested" / "catalog.db"
-        with ExperimentCatalog(db_path) as catalog:
+        with ExperimentCatalog(db_path) as _catalog:
             assert db_path.exists()
 
     def test_register_and_query_single_run(self, tmp_path: Path) -> None:

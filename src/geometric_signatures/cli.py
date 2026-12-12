@@ -18,11 +18,11 @@ Provides subcommands for the full research workflow::
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -61,7 +61,7 @@ def cmd_train(args: argparse.Namespace) -> int:
 
     result = run_pipeline(config, args.output_dir, options=options)
 
-    print(f"\nTraining complete.")
+    print("\nTraining complete.")
     print(f"  Variants: {result.n_variants}")
     print(f"  Seeds per variant: {result.n_seeds}")
     print(f"  Output directory: {args.output_dir}")
@@ -95,7 +95,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
 
     result = run_pipeline(config, args.output_dir, options=options)
 
-    print(f"\nAnalysis complete.")
+    print("\nAnalysis complete.")
     print(f"  Variants analyzed: {len(result.analysis_results)}")
     for variant, methods_dict in result.analysis_results.items():
         method_names = list(methods_dict.keys()) if methods_dict else []
@@ -113,7 +113,6 @@ def cmd_compare(args: argparse.Namespace) -> int:
     """
     from .comparison.cross_system import compare_across_systems
     from .logging_config import setup_logging
-    from .statistics.aggregation import AggregatedResult
 
     setup_logging(level=args.log_level)
 
@@ -141,7 +140,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
     )
 
     # Print summary
-    print(f"\n=== Cross-System Comparison ===")
+    print("\n=== Cross-System Comparison ===")
     print(f"  System A: {comparison.system_a}")
     print(f"  System B: {comparison.system_b}")
     print(f"  Metrics compared: {len(comparison.metric_similarities)}")

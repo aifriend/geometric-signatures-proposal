@@ -11,7 +11,8 @@ Usage::
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Sequence
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any
 
 from .base import AnalysisMethod, AnalysisResult
 from .geometry_method import GeometryMethod
@@ -20,7 +21,7 @@ from .results import load_results, save_results
 from .similarity_method import CKAMethod, RSAMethod, linear_cka_numpy
 
 if TYPE_CHECKING:
-    from ..population import NeuralPopulationData
+    from ..population import NeuralPopulationData  # noqa: F401  (referenced in docstrings)
 
 # Lazy imports for optional dependencies
 _ANALYSIS_REGISTRY: dict[str, type[Any]] = {

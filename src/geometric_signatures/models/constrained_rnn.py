@@ -21,14 +21,13 @@ Each motif layer is identity when disabled.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
 import torch.nn as nn
 
 from ..motifs import MotifSwitches
-
 from .constraints import (
     apply_sparse_mask,
     create_excitatory_mask,
@@ -374,7 +373,6 @@ class ConstrainedRNN(nn.Module):
 
         # Concatenate across tasks
         activity = np.concatenate(all_states, axis=0)
-        n_trials = activity.shape[0]
         n_units = activity.shape[2]
 
         # Build time axis (arbitrary dt=1 for RNN steps)

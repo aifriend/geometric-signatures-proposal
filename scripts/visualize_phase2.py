@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Phase 2 analysis visualization — publication-quality figures."""
+import glob
 import json
 import os
-import glob
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
+import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-import matplotlib.gridspec as gridspec
 
 # ── Config ──────────────────────────────────────────────────────────────
 RUNS_DIR = "runs/phase2"
@@ -96,13 +98,13 @@ def fig1_significance_bars(comparisons):
     y = np.arange(len(variants))
     colors = [VARIANT_COLORS[v] for v in variants]
 
-    bars_all = ax.barh(y, sig_005, height=0.5, color=colors, alpha=0.4,
+    _bars_all = ax.barh(y, sig_005, height=0.5, color=colors, alpha=0.4,
                        edgecolor=[c for c in colors], linewidth=1.5, label="p < 0.05")
-    bars_strong = ax.barh(y, sig_001, height=0.5, color=colors, alpha=0.9,
+    _bars_strong = ax.barh(y, sig_001, height=0.5, color=colors, alpha=0.9,
                           edgecolor=[c for c in colors], linewidth=1.5, label="p < 0.01")
 
     # Annotations
-    for i, (s5, s1) in enumerate(zip(sig_005, sig_001)):
+    for i, (s5, _s1) in enumerate(zip(sig_005, sig_001)):
         ax.text(s5 + 0.5, i, f"{s5}/31", va="center", fontsize=10, fontweight="bold",
                 color=colors[i])
 
@@ -424,7 +426,6 @@ def fig5_effect_sizes():
                    cmap=cmap, vmin=-vmax, vmax=vmax)
 
     # Labels
-    metric_labels = [f"{m}.{k}" for m, k in all_metrics]
     short_labels = [k for _, k in all_metrics]
     ax.set_yticks(range(len(all_metrics)))
     ax.set_yticklabels(short_labels, fontsize=8)
@@ -545,7 +546,7 @@ def fig6_summary_panel(comparisons):
     ax4 = fig.add_subplot(gs[1, 1])
     ax4.axis("off")
 
-    summary_text = (
+    _summary_text = (
         "Motif Impact Ranking\n"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
     )

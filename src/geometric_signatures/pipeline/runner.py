@@ -23,10 +23,10 @@ from __future__ import annotations
 import json
 import logging
 import threading
-from collections.abc import Callable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import numpy as np
 
@@ -36,7 +36,6 @@ from ..config import ExperimentConfig
 from ..population import NeuralPopulationData
 from ..statistics.aggregation import AggregatedResult
 from ..statistics.permutation import PermutationTestResult
-
 from .stages import (
     stage_aggregate,
     stage_analyze,
@@ -248,10 +247,10 @@ def _run_training(
     """Run training for all variants and seeds."""
     try:
         from ..training.trainer import train_single_seed
-    except ImportError:
+    except ImportError as err:
         raise ImportError(
             "Training requires torch. Install with: uv sync --extra train"
-        )
+        ) from err
 
     population_data: dict[str, list[NeuralPopulationData]] = {}
 

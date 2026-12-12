@@ -21,7 +21,6 @@ from geometric_signatures.tasks_data.perceptual_discrimination import (
 )
 from geometric_signatures.tasks_data.working_memory import WorkingMemory
 
-
 # ---------------------------------------------------------------------------
 # Shared helpers
 # ---------------------------------------------------------------------------
@@ -115,7 +114,7 @@ class TestAllGenerators:
         assert len(batch.epoch_boundaries) > 0
         # All must have "response"
         assert "response" in batch.epoch_boundaries
-        for key, val in batch.epoch_boundaries.items():
+        for _key, val in batch.epoch_boundaries.items():
             assert val.shape == (BATCH_SIZE,)
             assert val.dtype == torch.long
 
@@ -125,7 +124,7 @@ class TestAllGenerators:
         batch = _make_batch(cls)
         resp_start = batch.epoch_boundaries["response"][0].item()
         gen = cls()
-        n_t = gen.n_timepoints
+        _n_t = gen.n_timepoints
         # All trials should have mask=1 in response period
         assert (batch.mask[:, resp_start:] == 1.0).all()
         # At least some timesteps before response should have mask=0

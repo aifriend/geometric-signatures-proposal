@@ -10,7 +10,7 @@ Stages can also be called directly in notebooks or scripts.
 from __future__ import annotations
 
 import logging
-from typing import Any, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
