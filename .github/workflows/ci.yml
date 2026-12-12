@@ -42,6 +42,9 @@ jobs:
         # the version the lock file pins (2.14.1 on Python 3.10, 2.15.0 on 3.11+).
         run: uv pip install "torch>=2.14.1,<2.16" --index-url https://download.pytorch.org/whl/cpu --reinstall-package torch
 
+      - name: Ruff
+        run: uvx ruff check .
+
       - name: Type check (mypy)
         # Python 3.10 resolves numpy 2.2.x in uv.lock, whose stubs make the repo's
         # strict mypy settings report ~65 "ndarray" type-parameter errors. Fixing
