@@ -17,7 +17,7 @@ class MotifSwitches:
         return tuple(f.name for f in fields(cls))
 
     @classmethod
-    def from_mapping(cls, data: dict[str, Any]) -> "MotifSwitches":
+    def from_mapping(cls, data: dict[str, Any]) -> MotifSwitches:
         expected = cls.field_names()
         missing = [key for key in expected if key not in data]
         if missing:

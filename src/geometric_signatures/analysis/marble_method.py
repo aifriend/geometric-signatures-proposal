@@ -26,7 +26,7 @@ import numpy as np
 from .base import AnalysisResult
 
 if TYPE_CHECKING:
-    from ..population import NeuralPopulationData
+    pass
 
 logger = logging.getLogger(__name__)
 

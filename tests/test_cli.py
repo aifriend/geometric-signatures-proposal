@@ -218,7 +218,7 @@ class TestMainEntry:
         """Status with empty catalog returns zero."""
         from geometric_signatures.tracking import ExperimentCatalog
 
-        catalog = ExperimentCatalog(tmp_path / "experiment_catalog.db")
+        _catalog = ExperimentCatalog(tmp_path / "experiment_catalog.db")
         exit_code = main(["status", str(tmp_path)])
         assert exit_code == 0
 

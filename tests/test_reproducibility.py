@@ -11,7 +11,6 @@ from __future__ import annotations
 import random
 
 import numpy as np
-
 import pytest
 
 from geometric_signatures.reproducibility import (
@@ -19,7 +18,6 @@ from geometric_signatures.reproducibility import (
     resolve_device,
     set_all_seeds,
 )
-
 
 # ── Seed determinism ───────────────────────────────────────────
 

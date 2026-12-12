@@ -27,7 +27,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import torch
 import torch.nn as nn
 
@@ -45,7 +44,6 @@ from ..tracking import (
     stable_config_hash,
     write_run_manifest,
 )
-
 from .checkpoints import save_checkpoint
 
 
@@ -318,7 +316,7 @@ def train_single_seed(
             config_hash=config_hash,
             variant_name=variant_name,
             seed=seed,
-            timestamp=datetime.datetime.now(tz=datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(tz=datetime.UTC).isoformat(),
             manifest_path=str(output_dir / "manifest.json"),
             status="running",
             environment=env,

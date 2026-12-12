@@ -104,3 +104,18 @@ module = [
   "streamlit.*",
 ]
 ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["figures", "docs", "checkpoints", "data", "results"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+ignore = [
+  "B905",  # TODO: debt, 9 occurrences (zip() without strict=; needs length-equality review)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# importorskip("torch") must run before the torch-dependent imports.
+"tests/**" = ["E402"]

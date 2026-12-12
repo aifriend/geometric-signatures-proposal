@@ -24,7 +24,6 @@ import yaml
 from .motifs import MotifSwitches
 from .tasks import validate_task_battery
 
-
 # ── Phase 1 dataclasses (unchanged) ───────────────────────────
 
 

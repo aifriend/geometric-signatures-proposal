@@ -18,7 +18,6 @@ import pytest
 
 from geometric_signatures.population import NeuralPopulationData, TrialMetadata
 
-
 # ── Construction & validation ──────────────────────────────────
 
 

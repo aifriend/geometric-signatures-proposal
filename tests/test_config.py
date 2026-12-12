@@ -14,7 +14,6 @@ import pytest
 
 from geometric_signatures.config import (
     AnalysisConfig,
-    ExperimentConfig,
     ModelConfig,
     SeedConfig,
     load_experiment_config,
