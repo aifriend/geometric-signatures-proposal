@@ -283,7 +283,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="geometric-signatures",
         description=(
             "Geometric Signatures of Computational Motifs — "
-            "research toolchain for PhD experiments"
+            "research toolchain from a closed, exploratory project"
         ),
     )
     parser.add_argument(

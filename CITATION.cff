@@ -18,6 +18,7 @@ keywords:
   - manifold geometry
   - representational similarity
 abstract: >-
-  Research codebase for discovering and validating geometric signatures
-  of reusable computational motifs in neural population dynamics through
-  constrained RNNs and biological dataset validation.
+  Code from a closed, exploratory project that asked whether four
+  computational motifs leave distinct geometric signatures in the activity
+  of recurrent neural networks. The central claim was not established, and
+  the earlier results were withdrawn in December 2026.
